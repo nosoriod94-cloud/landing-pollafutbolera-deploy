@@ -1,16 +1,27 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import HeroSection from "@/components/landing/HeroSection";
+import ValuePropsSection from "@/components/landing/ValuePropsSection";
+import HowItWorksSection from "@/components/landing/HowItWorksSection";
+import FeaturesSection from "@/components/landing/FeaturesSection";
+import TestimonialsSection from "@/components/landing/TestimonialsSection";
+import PricingSection from "@/components/landing/PricingSection";
+import FaqSection from "@/components/landing/FaqSection";
+import FooterSection from "@/components/landing/FooterSection";
+import StickyMobileCTA from "@/components/landing/StickyMobileCTA";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
-    </div>
+    <main className="min-h-screen bg-background">
+      <HeroSection />
+      <ValuePropsSection />
+      <HowItWorksSection />
+      <FeaturesSection />
+      <TestimonialsSection />
+      <PricingSection />
+      <FaqSection />
+      <FooterSection />
+      <StickyMobileCTA />
+    </main>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
