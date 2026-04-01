@@ -1,37 +1,38 @@
 const FooterSection = () => {
-  const whatsappLink = "https://wa.me/573000000000"; // Placeholder
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <footer className="py-12 bg-background border-t border-border/20 safe-area-bottom">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <h3 className="font-display text-2xl text-gradient-gold">Polla Mundialista 2026</h3>
-            <p className="text-foreground/40 text-sm mt-1">Hecho con ⚽ desde Colombia</p>
+            <h3 className="font-display text-2xl text-gradient-green-blue">Polla Futbolera</h3>
+            <p className="text-muted-foreground text-sm mt-1 font-body italic">
+              Hecho con pasión por el fútbol y los que lo viven en familia.
+            </p>
           </div>
 
-          <div className="flex items-center gap-6">
+          <nav className="flex items-center gap-6 text-sm font-body">
+            <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="text-muted-foreground hover:text-foreground transition">
+              Inicio
+            </button>
+            <button onClick={() => scrollTo("como-funciona")} className="text-muted-foreground hover:text-foreground transition">
+              Cómo funciona
+            </button>
             <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-success hover:opacity-80 transition text-sm"
+              href="mailto:hola@pollafutbolera.online"
+              className="text-muted-foreground hover:text-foreground transition"
             >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.387 0-4.593-.757-6.402-2.044l-.447-.327-3.073 1.031 1.031-3.073-.327-.447A9.965 9.965 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-              </svg>
-              ¿Preguntas? Escríbenos
+              Contacto
             </a>
-          </div>
+          </nav>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-border/10 flex flex-col md:flex-row items-center justify-between gap-4 text-foreground/30 text-xs">
-          <p>© 2026 Polla Mundialista</p>
-          <div className="flex gap-4">
-            <a href="#" className="hover:text-foreground/50 transition">Términos y condiciones</a>
-            <a href="#" className="hover:text-foreground/50 transition">Política de privacidad</a>
-          </div>
+        <div className="mt-8 pt-6 border-t border-border/10 flex flex-col md:flex-row items-center justify-between gap-4 text-muted-foreground/60 text-xs font-body">
+          <p>© 2026 Polla Futbolera</p>
+          <p>hola@pollafutbolera.online</p>
         </div>
       </div>
     </footer>
