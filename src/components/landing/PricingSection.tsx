@@ -22,140 +22,116 @@ const PricingSection = () => {
     e.preventDefault();
     setLoading(true);
 
-    // TODO: Save to Supabase leads table when Cloud is enabled
-    // For now, simulate success
+    // TODO: Save to database when Cloud is enabled
     await new Promise((r) => setTimeout(r, 800));
 
     setLoading(false);
     setSubmitted(true);
 
-    // Fire confetti
     confetti({
       particleCount: 150,
       spread: 80,
       origin: { y: 0.6 },
-      colors: ["#FFD700", "#E8001D", "#00C853"],
+      colors: ["#22C55E", "#08B4F8", "#E4E9F0"],
     });
     setTimeout(() => {
       confetti({
         particleCount: 80,
         spread: 60,
         origin: { y: 0.5, x: 0.3 },
-        colors: ["#FFD700", "#E8001D"],
+        colors: ["#22C55E", "#08B4F8"],
       });
     }, 300);
   };
 
   const shareWhatsApp = () => {
     const text = encodeURIComponent(
-      "¡Me acabo de registrar para organizar nuestra Polla Mundialista del Mundial 2026! 🏆⚽ Pronto les comparto el link para que se unan."
+      "¡Me acabo de registrar en Polla Futbolera para el Mundial 2026! ⚽🏆 Pronto les comparto el código para que se unan."
     );
     window.open(`https://wa.me/?text=${text}`, "_blank");
   };
 
-  const includes = [
-    "Acceso completo al software",
-    "Hasta 50 participantes",
-    "Panel de administración",
-    "Soporte por WhatsApp",
-    "Funciona todo el Mundial 2026",
-  ];
-
   return (
-    <section id="registro" className="py-20 md:py-28 bg-background-alt">
-      <div ref={ref} className={`container mx-auto px-6 section-fade ${isVisible ? "visible" : ""}`}>
-        <h2 className="font-display text-4xl md:text-5xl text-center mb-16">
-          <span className="text-gradient-gold">Asegura la polla</span>{" "}
-          <span className="text-foreground">de tu grupo</span>
+    <section id="registro" className="py-20 md:py-28 bg-background relative">
+      {/* Green glow behind section */}
+      <div className="absolute inset-0 green-glow pointer-events-none" aria-hidden="true" />
+
+      <div ref={ref} className={`container mx-auto px-6 section-fade ${isVisible ? "visible" : ""} relative z-10`}>
+        <h2 className="font-display text-4xl md:text-[clamp(32px,5vw,56px)] text-center mb-4 uppercase">
+          <span className="text-foreground">El Mundial empieza pronto.</span>
+          <br />
+          <span className="text-gradient-green-blue">Tu grupo ya está esperando.</span>
         </h2>
+        <p className="text-center text-muted-foreground font-body mb-16 max-w-xl mx-auto">
+          Crea tu polla en 5 minutos. El que organiza siempre es el héroe del grupo.
+        </p>
 
         <div className="max-w-lg mx-auto">
-          {/* Pricing card */}
-          <div className="glass-card rounded-2xl p-8 mb-8 text-center border border-accent/20">
-            <span className="inline-block px-4 py-1 rounded-full bg-accent/10 text-accent text-sm font-medium mb-6">
-              Pago único · Sin suscripción
-            </span>
-            <div className="mb-6">
-              <p className="font-display text-3xl text-gradient-gold">Precio de lanzamiento por definir</p>
-            </div>
-            <ul className="space-y-3 text-left max-w-xs mx-auto">
-              {includes.map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-foreground/80 text-sm">
-                  <span className="text-success text-lg">✅</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="text-foreground/40 text-xs mt-6">
-              El acceso es válido desde la compra hasta el final del Mundial 2026 (julio 2026).
-            </p>
-          </div>
-
           {/* Form or success */}
           {!submitted ? (
-            <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-8 space-y-5">
-              <h3 className="font-display text-2xl text-center text-foreground mb-2">
+            <form onSubmit={handleSubmit} className="dark-card rounded-2xl p-8 space-y-5">
+              <h3 className="font-display text-2xl text-center text-foreground mb-2 uppercase">
                 Regístrate y te avisamos cuando esté lista
               </h3>
 
               <div>
-                <label className="block text-foreground/60 text-sm mb-1">Nombre completo *</label>
+                <label className="block text-muted-foreground text-sm mb-1 font-body">Nombre completo *</label>
                 <input
                   type="text"
                   name="nombre"
                   required
                   value={formData.nombre}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-accent/50 transition"
+                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition font-body"
                   placeholder="Tu nombre"
                 />
               </div>
 
               <div>
-                <label className="block text-foreground/60 text-sm mb-1">Email *</label>
+                <label className="block text-muted-foreground text-sm mb-1 font-body">Email *</label>
                 <input
                   type="email"
                   name="email"
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-accent/50 transition"
+                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition font-body"
                   placeholder="tu@email.com"
                 />
               </div>
 
               <div>
-                <label className="block text-foreground/60 text-sm mb-1">WhatsApp *</label>
+                <label className="block text-muted-foreground text-sm mb-1 font-body">WhatsApp *</label>
                 <input
                   type="tel"
                   name="whatsapp"
                   required
                   value={formData.whatsapp}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-accent/50 transition"
+                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition font-body"
                   placeholder="+57 3XX XXX XXXX"
                 />
               </div>
 
               <div>
-                <label className="block text-foreground/60 text-sm mb-1">Ciudad (opcional)</label>
+                <label className="block text-muted-foreground text-sm mb-1 font-body">Ciudad (opcional)</label>
                 <input
                   type="text"
                   name="ciudad"
                   value={formData.ciudad}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-foreground/30 focus:outline-none focus:ring-2 focus:ring-accent/50 transition"
+                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition font-body"
                   placeholder="Tu ciudad"
                 />
               </div>
 
               <div>
-                <label className="block text-foreground/60 text-sm mb-1">¿Cuántas personas tendría tu grupo?</label>
+                <label className="block text-muted-foreground text-sm mb-1 font-body">¿Cuántas personas tendría tu grupo?</label>
                 <select
                   name="grupo_size"
                   value={formData.grupo_size}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50 transition"
+                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition font-body"
                 >
                   <option value="">Selecciona</option>
                   <option value="5-10">5-10</option>
@@ -168,28 +144,28 @@ const PricingSection = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-lg bg-gradient-cta-gold text-primary-foreground font-display text-xl tracking-wide
-                           hover:opacity-90 transition-all hover:scale-[1.02] shadow-lg shadow-primary/30 disabled:opacity-60"
+                className="w-full py-4 rounded-lg bg-gradient-cta-green text-primary-foreground font-bold text-base tracking-wide
+                           transition-all hover:scale-[1.02] shadow-[0_0_40px_hsla(142,70%,45%,0.2)] disabled:opacity-60"
               >
-                {loading ? "Enviando..." : "Reservar mi lugar"}
+                {loading ? "Enviando..." : "Crear mi polla gratis"}
               </button>
 
-              <p className="text-foreground/30 text-xs text-center">
-                Al registrarte aceptas que te contactemos por email y WhatsApp con información sobre la Polla Mundialista.
+              <p className="text-muted-foreground/60 text-xs text-center font-body">
+                Sin tarjeta de crédito. Sin instalación. Solo fútbol.
               </p>
             </form>
           ) : (
-            <div className="glass-card rounded-2xl p-8 text-center space-y-6">
+            <div className="dark-card rounded-2xl p-8 text-center space-y-6">
               <span className="text-6xl block">🎉</span>
-              <h3 className="font-display text-3xl text-gradient-gold">
-                ¡Listo!
+              <h3 className="font-display text-3xl text-gradient-green-blue uppercase">
+                ¡Tu polla está en camino!
               </h3>
-              <p className="text-foreground/70">
+              <p className="text-muted-foreground font-body">
                 Te avisaremos cuando la plataforma esté lista para que armes tu polla.
               </p>
               <button
                 onClick={shareWhatsApp}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-success text-accent-foreground font-display text-lg tracking-wide
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-bold text-base tracking-wide
                            hover:opacity-90 transition-all"
               >
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">

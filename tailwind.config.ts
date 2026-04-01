@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         display: ['"Bebas Neue"', 'sans-serif'],
-        body: ['Inter', 'system-ui', 'sans-serif'],
+        body: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,8 +52,8 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        gold: "hsl(var(--gold))",
-        "gold-dim": "hsl(var(--gold-dim))",
+        "verde-tech": "hsl(var(--verde-tech))",
+        "azul-tech": "hsl(var(--azul-tech))",
         success: "hsl(var(--success))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

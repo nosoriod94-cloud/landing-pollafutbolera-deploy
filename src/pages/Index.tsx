@@ -1,6 +1,7 @@
 import HeroSection from "@/components/landing/HeroSection";
 import ValuePropsSection from "@/components/landing/ValuePropsSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
+import ForWhoSection from "@/components/landing/ForWhoSection";
 import FeaturesSection from "@/components/landing/FeaturesSection";
 import TestimonialsSection from "@/components/landing/TestimonialsSection";
 import PricingSection from "@/components/landing/PricingSection";
@@ -14,6 +15,7 @@ const Index = () => {
       <HeroSection />
       <ValuePropsSection />
       <HowItWorksSection />
+      <ForWhoSection />
       <FeaturesSection />
       <TestimonialsSection />
       <PricingSection />
