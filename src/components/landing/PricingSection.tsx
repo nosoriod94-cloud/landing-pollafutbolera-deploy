@@ -10,7 +10,6 @@ const PricingSection = () => {
     email: "",
     whatsapp: "",
     ciudad: "",
-    grupo_size: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -30,7 +29,6 @@ const PricingSection = () => {
       email: formData.email,
       whatsapp: formData.whatsapp,
       ciudad: formData.ciudad || null,
-      grupo_size: formData.grupo_size || null,
     });
 
     setLoading(false);
@@ -191,21 +189,6 @@ const PricingSection = () => {
                 />
               </div>
 
-              <div>
-                <label className="block text-muted-foreground text-sm mb-1 font-body">¿Cuántas personas tendría tu grupo?</label>
-                <select
-                  name="grupo_size"
-                  value={formData.grupo_size}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition font-body"
-                >
-                  <option value="">Selecciona</option>
-                  <option value="5-10">5-10</option>
-                  <option value="11-20">11-20</option>
-                  <option value="21-30">21-30</option>
-                  <option value="31-50">31-50</option>
-                </select>
-              </div>
 
               {error && (
                 <p className="text-destructive text-sm text-center font-body">{error}</p>
