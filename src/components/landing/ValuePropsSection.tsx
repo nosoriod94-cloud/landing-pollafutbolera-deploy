@@ -13,7 +13,7 @@ const ValuePropsSection = () => {
 
         <div className="max-w-3xl mx-auto text-center mb-12">
           <p className="text-muted-foreground text-lg md:text-xl leading-relaxed font-body">
-            El grupo de WhatsApp explota. Todo el mundo tiene su opinión. Alguien dice "¿hacemos una polla?" y ahí empieza el caos — hojas de Excel, grupos de Telegram, resultados que nadie actualiza, discusiones de quién ganó qué.
+            El grupo de WhatsApp explota. Todo el mundo tiene su opinión. Alguien dice "¿hacemos una polla?" y ahí empieza el caos — hojas de Excel, grupos de WhatsApp, resultados que nadie actualiza, discusiones de quién ganó qué.
           </p>
         </div>
 
