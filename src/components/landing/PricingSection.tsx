@@ -9,7 +9,6 @@ const PricingSection = () => {
     nombre: "",
     email: "",
     whatsapp: "",
-    ciudad: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
