@@ -92,7 +92,7 @@ const PricingSection = () => {
             <div className="text-center mb-6">
               <p className="text-muted-foreground font-body text-sm uppercase tracking-wider mb-2">Licencia Polla Futbolera</p>
               <div className="flex items-baseline justify-center gap-1">
-                <span className="font-display text-5xl md:text-6xl text-gradient-green-blue">$49,999</span>
+                <span className="font-display text-5xl md:text-6xl text-gradient-green-blue">$50,000</span>
                 <span className="text-muted-foreground font-body text-sm">.00 COP</span>
               </div>
               <p className="text-muted-foreground/70 font-body text-sm mt-1">Pago único · Sin renovaciones</p>
