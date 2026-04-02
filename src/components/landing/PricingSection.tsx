@@ -133,7 +133,7 @@ const PricingSection = () => {
                 Regístrate y te contactamos
               </h3>
               <p className="text-center text-muted-foreground/70 font-body text-sm mb-4">
-                Déjanos tus datos y coordinamos el pago para activar tu licencia.
+                Déjanos tus datos y te contactamos por correo para coordinar el pago.
               </p>
 
               <div>
@@ -191,7 +191,7 @@ const PricingSection = () => {
               </button>
 
               <p className="text-muted-foreground/60 text-xs text-center font-body">
-                Te contactaremos por WhatsApp para coordinar el pago.
+                Te contactaremos por correo electrónico para coordinar el pago.
               </p>
             </form>
           ) : (
@@ -201,7 +201,7 @@ const PricingSection = () => {
                 ¡Registro exitoso!
               </h3>
               <p className="text-muted-foreground font-body">
-                Te contactaremos pronto por WhatsApp para coordinar el pago y activar tu licencia.
+                Te contactaremos pronto por correo electrónico para coordinar el pago y activar tu licencia.
               </p>
               <button
                 onClick={shareWhatsApp}
