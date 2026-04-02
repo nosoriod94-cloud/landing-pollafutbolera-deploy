@@ -201,7 +201,7 @@ const PricingSection = () => {
                 ¡Registro exitoso!
               </h3>
               <p className="text-muted-foreground font-body">
-                Te contactaremos pronto por WhatsApp para coordinar el pago y activar tu licencia.
+                Te contactaremos pronto por correo electrónico para coordinar el pago y activar tu licencia.
               </p>
               <button
                 onClick={shareWhatsApp}
