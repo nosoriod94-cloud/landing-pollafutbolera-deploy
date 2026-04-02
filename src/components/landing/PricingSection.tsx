@@ -133,7 +133,7 @@ const PricingSection = () => {
                 Regístrate y te contactamos
               </h3>
               <p className="text-center text-muted-foreground/70 font-body text-sm mb-4">
-                Déjanos tus datos y coordinamos el pago para activar tu licencia.
+                Déjanos tus datos y te contactamos por correo para coordinar el pago.
               </p>
 
               <div>
