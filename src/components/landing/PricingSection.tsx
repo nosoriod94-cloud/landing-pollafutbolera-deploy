@@ -191,7 +191,7 @@ const PricingSection = () => {
               </button>
 
               <p className="text-muted-foreground/60 text-xs text-center font-body">
-                Te contactaremos por WhatsApp para coordinar el pago.
+                Te contactaremos por correo electrónico para coordinar el pago.
               </p>
             </form>
           ) : (
