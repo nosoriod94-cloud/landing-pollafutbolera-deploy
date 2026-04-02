@@ -175,17 +175,6 @@ const PricingSection = () => {
                 />
               </div>
 
-              <div>
-                <label className="block text-muted-foreground text-sm mb-1 font-body">Ciudad (opcional)</label>
-                <input
-                  type="text"
-                  name="ciudad"
-                  value={formData.ciudad}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition font-body"
-                  placeholder="Tu ciudad"
-                />
-              </div>
 
 
               {error && (
