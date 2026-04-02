@@ -45,7 +45,7 @@ const HeroSection = () => {
 
         {/* Sub-headline */}
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 font-body">
-          Crea tu polla, invita a familia y amigos con un código, y que gane el que más sabe de fútbol. Simple así.
+          Crea tu polla, invita a familia y amigos con un código, y que gane el que más sabe de fútbol. Así de simple.
         </p>
 
         {/* CTAs */}
