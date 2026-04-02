@@ -10,7 +10,6 @@ const PricingSection = () => {
     email: "",
     whatsapp: "",
     ciudad: "",
-    grupo_size: "",
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
