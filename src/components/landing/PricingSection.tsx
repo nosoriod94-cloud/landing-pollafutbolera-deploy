@@ -27,7 +27,6 @@ const PricingSection = () => {
       nombre: formData.nombre,
       email: formData.email,
       whatsapp: formData.whatsapp,
-      ciudad: formData.ciudad || null,
     });
 
     setLoading(false);
