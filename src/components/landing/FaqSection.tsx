@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "¿Cómo funciona el sistema de puntos?",
-    a: "Cada acierto en fase de grupos vale 3 puntos. A medida que avanza el torneo, los puntos suben (4 en 16vos, 5 en octavos, 6 en cuartos, 8 en semis, 10 en la final). El que más sabe de fútbol, gana.",
+    a: "Cada administrador de polla define su propio sistema de puntos. Tú decides cuánto vale cada acierto según la fase del torneo. Total libertad para personalizar tu polla.",
   },
 ];
 
