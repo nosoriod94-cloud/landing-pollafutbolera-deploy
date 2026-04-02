@@ -38,9 +38,9 @@ const HeroSection = () => {
 
         {/* Headline */}
         <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[clamp(48px,8vw,96px)] leading-[0.95] tracking-tight mb-6 uppercase">
-          <span className="text-foreground">El Mundial une a la familia.</span>
+          <span className="text-foreground">El fútbol nos une como familia.</span>
           <br />
-          <span className="text-gradient-green-blue">La polla decide quién sabe más.</span>
+          <span className="text-gradient-green-blue">La polla nos dice quién sabe más.</span>
         </h1>
 
         {/* Sub-headline */}
