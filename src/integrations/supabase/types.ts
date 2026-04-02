@@ -14,7 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      registros: {
+        Row: {
+          ciudad: string | null
+          created_at: string
+          email: string
+          grupo_size: string | null
+          id: string
+          nombre: string
+          whatsapp: string
+        }
+        Insert: {
+          ciudad?: string | null
+          created_at?: string
+          email: string
+          grupo_size?: string | null
+          id?: string
+          nombre: string
+          whatsapp: string
+        }
+        Update: {
+          ciudad?: string | null
+          created_at?: string
+          email?: string
+          grupo_size?: string | null
+          id?: string
+          nombre?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
