@@ -55,7 +55,7 @@ const HeroSection = () => {
             className="w-full sm:w-auto px-8 py-4 rounded-lg bg-gradient-cta-green text-primary-foreground font-bold text-base tracking-wide 
                        transition-all hover:scale-105 shadow-[0_0_40px_hsla(142,70%,45%,0.2)]"
           >
-            Crear mi polla gratis
+            Quiero crear mi polla futbolera
           </button>
           <button
             onClick={() => scrollTo("como-funciona")}
