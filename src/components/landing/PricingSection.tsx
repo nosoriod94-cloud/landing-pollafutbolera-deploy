@@ -47,8 +47,10 @@ const PricingSection = () => {
     if (fnError) {
       console.error("Email send error:", fnError);
     }
+    setSubmitted(true);
+    toast.success("Te enviamos los detalles de pago a tu correo");
 
-    confetti({
+
       particleCount: 150,
       spread: 80,
       origin: { y: 0.6 },
