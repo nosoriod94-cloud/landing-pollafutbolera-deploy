@@ -39,6 +39,13 @@ const PricingSection = () => {
 
     setSubmitted(true);
 
+    // Send payment email
+    supabase.functions.invoke("send-payment-email", {
+      body: { name: formData.nombre, email: formData.email },
+    }).then(({ error: fnError }) => {
+      if (fnError) console.error("Email send error:", fnError);
+    });
+
     confetti({
       particleCount: 150,
       spread: 80,
