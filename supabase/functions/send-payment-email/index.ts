@@ -12,7 +12,7 @@ serve(async (req) => {
   }
 
   try {
-    const { name, email } = await req.json();
+    const { name, email, price, source } = await req.json();
 
     if (!name || !email) {
       return new Response(
@@ -25,6 +25,22 @@ serve(async (req) => {
     if (!RESEND_API_KEY) {
       throw new Error("RESEND_API_KEY is not configured");
     }
+
+    const isEspecial = source === "grupo_especial";
+    const displayPrice = isEspecial ? "20,000" : "50,000";
+    const priceInt = isEspecial ? 20000 : 50000;
+
+    const greetingLine = isEspecial
+      ? `Gracias por inscribirte con nuestro <strong>precio especial de $${displayPrice} COP</strong>. ¡Eres parte de nuestro grupo de confianza!`
+      : `Gracias por registrarte en <strong>Polla Futbolera</strong>. Estás a un paso de tener tu licencia para el Mundial 2026.`;
+
+    const priceBadge = isEspecial
+      ? `<p style="color:#166534;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin:0 0 4px;">🎉 Precio Especial</p>
+         <p style="color:#09090F;font-size:36px;font-weight:bold;margin:0;">$${displayPrice} <span style="font-size:14px;color:#555;">.00 COP</span></p>
+         <p style="color:#999;font-size:12px;margin:6px 0 0;text-decoration:line-through;">Precio regular: $50,000.00 COP</p>`
+      : `<p style="color:#166534;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px;">Licencia Polla Futbolera</p>
+         <p style="color:#09090F;font-size:36px;font-weight:bold;margin:0;">$${displayPrice} <span style="font-size:14px;color:#555;">.00 COP</span></p>
+         <p style="color:#777;font-size:12px;margin:8px 0 0;">Pago único · Sin renovaciones</p>`;
 
     const htmlContent = `
 <!DOCTYPE html>
@@ -52,16 +68,14 @@ serve(async (req) => {
             <td style="padding:40px;">
               <h2 style="color:#09090F;font-size:22px;margin:0 0 10px;">¡Hola, ${name}! 👋</h2>
               <p style="color:#555;font-size:15px;line-height:1.6;margin:0 0 25px;">
-                Gracias por registrarte en <strong>Polla Futbolera</strong>. Estás a un paso de tener tu licencia para el Mundial 2026.
+                ${greetingLine}
               </p>
 
               <!-- Pricing Box -->
               <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#F0FDF4;border:2px solid #22C55E;border-radius:10px;margin-bottom:25px;">
                 <tr>
                   <td style="padding:20px;text-align:center;">
-                    <p style="color:#166534;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px;">Licencia Polla Futbolera</p>
-                    <p style="color:#09090F;font-size:36px;font-weight:bold;margin:0;">$50,000 <span style="font-size:14px;color:#555;">.00 COP</span></p>
-                    <p style="color:#777;font-size:12px;margin:8px 0 0;">Pago único · Sin renovaciones</p>
+                    ${priceBadge}
                   </td>
                 </tr>
               </table>
@@ -82,14 +96,8 @@ serve(async (req) => {
                 <!-- Nequi -->
                 <tr>
                   <td style="padding:12px 16px;background-color:#F8F9FA;border-radius:8px;margin-bottom:8px;">
-                    <table width="100%" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td>
-                          <p style="margin:0;font-size:15px;font-weight:bold;color:#09090F;">Nequi</p>
-                          <p style="margin:4px 0 0;font-size:14px;color:#555;">Celular: <strong>300 123 4567</strong></p>
-                        </td>
-                      </tr>
-                    </table>
+                    <p style="margin:0;font-size:15px;font-weight:bold;color:#09090F;">Nequi</p>
+                    <p style="margin:4px 0 0;font-size:14px;color:#555;">Celular: <strong>300 123 4567</strong></p>
                   </td>
                 </tr>
                 <tr><td style="height:8px;"></td></tr>
@@ -97,15 +105,9 @@ serve(async (req) => {
                 <!-- Bancolombia -->
                 <tr>
                   <td style="padding:12px 16px;background-color:#F8F9FA;border-radius:8px;">
-                    <table width="100%" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td>
-                          <p style="margin:0;font-size:15px;font-weight:bold;color:#09090F;">Bancolombia</p>
-                          <p style="margin:4px 0 0;font-size:14px;color:#555;">Cuenta de ahorros: <strong>123-456789-00</strong></p>
-                          <p style="margin:2px 0 0;font-size:13px;color:#777;">Titular: Polla Futbolera S.A.S</p>
-                        </td>
-                      </tr>
-                    </table>
+                    <p style="margin:0;font-size:15px;font-weight:bold;color:#09090F;">Bancolombia</p>
+                    <p style="margin:4px 0 0;font-size:14px;color:#555;">Cuenta de ahorros: <strong>123-456789-00</strong></p>
+                    <p style="margin:2px 0 0;font-size:13px;color:#777;">Titular: Polla Futbolera S.A.S</p>
                   </td>
                 </tr>
                 <tr><td style="height:8px;"></td></tr>
@@ -113,14 +115,8 @@ serve(async (req) => {
                 <!-- Daviplata -->
                 <tr>
                   <td style="padding:12px 16px;background-color:#F8F9FA;border-radius:8px;">
-                    <table width="100%" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td>
-                          <p style="margin:0;font-size:15px;font-weight:bold;color:#09090F;">Daviplata</p>
-                          <p style="margin:4px 0 0;font-size:14px;color:#555;">Celular: <strong>300 123 4567</strong></p>
-                        </td>
-                      </tr>
-                    </table>
+                    <p style="margin:0;font-size:15px;font-weight:bold;color:#09090F;">Daviplata</p>
+                    <p style="margin:4px 0 0;font-size:14px;color:#555;">Celular: <strong>300 123 4567</strong></p>
                   </td>
                 </tr>
               </table>
@@ -131,7 +127,7 @@ serve(async (req) => {
                   <td style="padding:20px;">
                     <h4 style="color:#9A3412;font-size:15px;margin:0 0 10px;">📋 Instrucciones para completar tu compra</h4>
                     <ol style="color:#555;font-size:14px;line-height:1.8;margin:0;padding-left:20px;">
-                      <li>Realiza la transferencia por <strong>$50,000 COP</strong> a cualquiera de los métodos de pago anteriores.</li>
+                      <li>Realiza la transferencia por <strong>$${displayPrice} COP</strong> a cualquiera de los métodos de pago anteriores.</li>
                       <li>Toma captura de pantalla o descarga el comprobante de pago.</li>
                       <li>Responde a este correo adjuntando el comprobante.</li>
                       <li>Te confirmaremos tu licencia en máximo <strong>24 horas hábiles</strong>.</li>
@@ -164,6 +160,10 @@ serve(async (req) => {
 </body>
 </html>`;
 
+    const subjectLine = isEspecial
+      ? "⚽ Tu precio especial — Polla Futbolera"
+      : "⚽ Tu licencia Polla Futbolera — Detalles de pago";
+
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -173,7 +173,7 @@ serve(async (req) => {
       body: JSON.stringify({
         from: "Polla Futbolera <hola@pollafutbolera.online>",
         to: [email],
-        subject: "⚽ Tu licencia Polla Futbolera — Detalles de pago",
+        subject: subjectLine,
         html: htmlContent,
       }),
     });

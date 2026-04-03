@@ -35,6 +35,33 @@ export type Database = {
         }
         Relationships: []
       }
+      leads_especial: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+          price: number
+          source: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          price?: number
+          source?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          price?: number
+          source?: string
+        }
+        Relationships: []
+      }
       registros: {
         Row: {
           ciudad: string | null
