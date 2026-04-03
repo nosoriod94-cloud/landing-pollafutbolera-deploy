@@ -24,10 +24,6 @@ const faqs = [
     a: "Sí. Puedes crear varias pollas para distintos grupos — la familia, el trabajo, los amigos. Cada una con su propio código.",
   },
   {
-    q: "¿Es gratis de verdad?",
-    a: "Crear tu polla e invitar a tu grupo es completamente gratis. Sin tarjeta de crédito, sin trucos.",
-  },
-  {
     q: "¿Cómo funciona el sistema de puntos?",
     a: "Cada administrador de polla define su propio sistema de puntos. Tú decides cuánto vale cada acierto según la fase del torneo. Total libertad para personalizar tu polla.",
   },
