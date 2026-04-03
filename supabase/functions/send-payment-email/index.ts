@@ -171,7 +171,7 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Polla Futbolera <onboarding@resend.dev>",
+        from: "Polla Futbolera <hola@pollafutbolera.online>",
         to: [email],
         subject: "⚽ Tu licencia Polla Futbolera — Detalles de pago",
         html: htmlContent,
