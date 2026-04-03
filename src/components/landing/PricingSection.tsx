@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import confetti from "canvas-confetti";
 
 const PricingSection = () => {
@@ -23,28 +24,31 @@ const PricingSection = () => {
     setLoading(true);
     setError("");
 
-    const { error: dbError } = await supabase.from("registros").insert({
-      nombre: formData.nombre,
+    // Insert into leads table
+    const { error: dbError } = await supabase.from("leads").insert({
+      name: formData.nombre,
       email: formData.email,
-      whatsapp: formData.whatsapp,
     });
 
-    setLoading(false);
-
     if (dbError) {
+      setLoading(false);
       setError("Hubo un error al registrarte. Intenta de nuevo.");
       console.error("Registration error:", dbError);
       return;
     }
 
-    setSubmitted(true);
-
     // Send payment email
-    supabase.functions.invoke("send-payment-email", {
+    const { error: fnError } = await supabase.functions.invoke("send-payment-email", {
       body: { name: formData.nombre, email: formData.email },
-    }).then(({ error: fnError }) => {
-      if (fnError) console.error("Email send error:", fnError);
     });
+
+    setLoading(false);
+
+    if (fnError) {
+      console.error("Email send error:", fnError);
+    }
+    setSubmitted(true);
+    toast.success("Te enviamos los detalles de pago a tu correo");
 
     confetti({
       particleCount: 150,
