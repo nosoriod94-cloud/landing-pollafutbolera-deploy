@@ -80,9 +80,8 @@ const PricingSection = () => {
 
       <div ref={ref} className={`container mx-auto px-6 section-fade ${isVisible ? "visible" : ""} relative z-10`}>
         <h2 className="font-display text-4xl md:text-[clamp(32px,5vw,56px)] text-center mb-4 uppercase">
-          <span className="text-foreground">Tu Mundial.</span>
-          <br />
-          <span className="text-gradient-green-blue">Tu polla. Tu precio.</span>
+          <span className="text-foreground">Vive el Mundial </span>
+          <span className="text-gradient-green-blue">con los tuyos</span>
         </h2>
         <p className="text-center text-muted-foreground font-body mb-16 max-w-xl mx-auto">
           Licencia única. Sin suscripciones. Sin sorpresas.
