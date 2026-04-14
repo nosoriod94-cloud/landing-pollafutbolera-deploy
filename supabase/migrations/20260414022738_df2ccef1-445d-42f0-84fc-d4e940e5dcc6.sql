@@ -1,0 +1,1 @@
+ALTER TABLE public.leads_especial ADD COLUMN whatsapp text;
