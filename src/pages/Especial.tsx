@@ -25,6 +25,7 @@ const Especial = () => {
     const { error: dbError } = await supabase.from("leads_especial").insert({
       name: formData.nombre,
       email: formData.email,
+      whatsapp: formData.whatsapp,
       price: PRICE_ESPECIAL,
       source: "grupo_especial",
     });
@@ -40,6 +41,7 @@ const Especial = () => {
       body: {
         name: formData.nombre,
         email: formData.email,
+        whatsapp: formData.whatsapp,
         price: PRICE_ESPECIAL,
         source: "grupo_especial",
       },
@@ -154,6 +156,19 @@ const Especial = () => {
               </div>
 
               <div>
+                <label className="block text-muted-foreground text-sm mb-1 font-body">
+                  WhatsApp *
+                </label>
+                <input
+                  type="tel"
+                  name="whatsapp"
+                  required
+                  value={formData.whatsapp}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 rounded-lg bg-secondary border border-border text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition font-body"
+                  placeholder="3001234567"
+                />
+              </div>
                 <label className="block text-muted-foreground text-sm mb-1 font-body">
                   Correo electrónico *
                 </label>
