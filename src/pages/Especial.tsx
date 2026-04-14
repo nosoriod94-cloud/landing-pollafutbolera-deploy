@@ -169,6 +169,7 @@ const Especial = () => {
                   placeholder="3001234567"
                 />
               </div>
+              <div>
                 <label className="block text-muted-foreground text-sm mb-1 font-body">
                   Correo electrónico *
                 </label>
