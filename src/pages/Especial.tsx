@@ -92,10 +92,10 @@ const Especial = () => {
         <div className="max-w-md mx-auto grid grid-cols-1 gap-4">
           <div className="dark-card rounded-xl p-5 border-primary/20">
             <div className="flex items-start gap-3">
-              <span className="text-2xl">🏆</span>
+              <span className="text-2xl">❤️</span>
               <div>
-                <h3 className="font-display text-base text-foreground uppercase mb-1">Competencia sana</h3>
-                <p className="text-muted-foreground font-body text-sm">Tabla de posiciones en tiempo real que mantiene a todos enganchados partido tras partido.</p>
+                <h3 className="font-display text-base text-foreground uppercase mb-1">Momentos que unen</h3>
+                <p className="text-muted-foreground font-body text-sm">Cada pronóstico es una excusa para hablar, reírse y sentir el Mundial junto a quienes más quieres.</p>
               </div>
             </div>
           </div>
