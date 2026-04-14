@@ -77,6 +77,49 @@ const Especial = () => {
         <p className="text-muted-foreground font-body text-sm">Mundial 2026</p>
       </header>
 
+      {/* Value prop section */}
+      <section className="px-5 pb-10">
+        <div className="max-w-md mx-auto text-center mb-8">
+          <h2 className="font-display text-2xl md:text-3xl text-foreground uppercase leading-tight mb-4">
+            Más que puntos.<br />
+            <span className="text-gradient-green-blue">Es vivir el Mundial juntos.</span>
+          </h2>
+          <p className="text-muted-foreground font-body text-sm leading-relaxed">
+            Cada gol, cada sorpresa, cada predicción se convierte en una excusa para reírse, picarse y celebrar con los tuyos.
+          </p>
+        </div>
+
+        <div className="max-w-md mx-auto grid grid-cols-1 gap-4">
+          <div className="dark-card rounded-xl p-5 border-primary/20">
+            <div className="flex items-start gap-3">
+              <span className="text-2xl">🏆</span>
+              <div>
+                <h3 className="font-display text-base text-foreground uppercase mb-1">Competencia sana</h3>
+                <p className="text-muted-foreground font-body text-sm">Tabla de posiciones en tiempo real que mantiene a todos enganchados partido tras partido.</p>
+              </div>
+            </div>
+          </div>
+          <div className="dark-card rounded-xl p-5 border-primary/20">
+            <div className="flex items-start gap-3">
+              <span className="text-2xl">👨‍👩‍👧‍👦</span>
+              <div>
+                <h3 className="font-display text-base text-foreground uppercase mb-1">Para toda la familia</h3>
+                <p className="text-muted-foreground font-body text-sm">Amigos, primos, compañeros de oficina — todos se unen con un solo código.</p>
+              </div>
+            </div>
+          </div>
+          <div className="dark-card rounded-xl p-5 border-primary/20">
+            <div className="flex items-start gap-3">
+              <span className="text-2xl">📱</span>
+              <div>
+                <h3 className="font-display text-base text-foreground uppercase mb-1">Cero complicaciones</h3>
+                <p className="text-muted-foreground font-body text-sm">Olvídate de las hojas de Excel. Todo se actualiza automáticamente desde tu celular.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <main className="flex-1 flex flex-col items-center px-5 pb-12">
         {/* Promo banner */}
         <div className="w-full max-w-md text-center mb-8 space-y-3">
