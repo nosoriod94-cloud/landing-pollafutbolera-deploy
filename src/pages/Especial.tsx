@@ -8,7 +8,7 @@ const PRICE_REGULAR = 50000;
 const AHORRO = PRICE_REGULAR - PRICE_ESPECIAL;
 
 const Especial = () => {
-  const [formData, setFormData] = useState({ nombre: "", email: "" });
+  const [formData, setFormData] = useState({ nombre: "", email: "", whatsapp: "" });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
