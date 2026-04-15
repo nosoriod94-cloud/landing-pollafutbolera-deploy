@@ -81,8 +81,7 @@ const Especial = () => {
       <section className="px-5 pb-10">
         <div className="max-w-md mx-auto text-center mb-8">
           <h2 className="font-display text-2xl md:text-3xl text-foreground uppercase leading-tight mb-4">
-            Más que puntos.<br />
-            <span className="text-gradient-green-blue">Es vivir el Mundial juntos.</span>
+            <span className="text-gradient-green-blue">Vive y disfruta el Mundial<br />con los tuyos.</span>
           </h2>
           <p className="text-muted-foreground font-body text-sm leading-relaxed">
             Cada gol, cada sorpresa, cada predicción se convierte en una excusa para reírse, picarse y celebrar con los tuyos.
