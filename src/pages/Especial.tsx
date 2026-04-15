@@ -37,24 +37,9 @@ const Especial = () => {
       return;
     }
 
-    const { error: fnError } = await supabase.functions.invoke("send-payment-email", {
-      body: {
-        name: formData.nombre,
-        email: formData.email,
-        whatsapp: formData.whatsapp,
-        price: PRICE_ESPECIAL,
-        source: "grupo_especial",
-      },
-    });
-
     setLoading(false);
-
-    if (fnError) {
-      console.error("Email send error:", fnError);
-    }
-
     setSubmitted(true);
-    toast.success("¡Listo! Revisa tu correo con los detalles de pago");
+    toast.success("¡Listo! Pronto nos pondremos en contacto contigo.");
 
     confetti({
       particleCount: 150,
