@@ -240,7 +240,7 @@ const Especial = () => {
               </button>
 
               <p className="text-muted-foreground/60 text-xs text-center font-body">
-                Te enviaremos los detalles de pago a tu correo.
+                Nos comunicaremos contigo con más detalles.
               </p>
             </form>
           ) : (
